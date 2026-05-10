@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoreKonnect – AI. Cloud. SAP. Delivered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:#04040e;color:#e2e0f0;font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;line-height:1.7}
+:root{
+  --bg:#04040e;--bg2:#07071a;--bg3:#0a0a20;--bg4:#0d0d28;
+  --card:#0f0f26;--card2:#12122e;--card3:#161636;
+  --purple:#7c5cfc;--purple2:#9b7fff;--purple3:#6040e8;
+  --blue:#3b82f6;--blue2:#60a5fa;--cyan:#22d3ee;
+  --grad:linear-gradient(135deg,#7c5cfc 0%,#3b82f6 100%);
+  --grad2:linear-gradient(135deg,#3b82f6 0%,#22d3ee 100%);
+  --grad3:linear-gradient(135deg,#7c5cfc 0%,#9b7fff 50%,#3b82f6 100%);
+  --text:#e2e0f0;--muted:#7a7898;--faint:#3a3858;
+  --border:rgba(124,92,252,0.18);--border2:rgba(255,255,255,0.06);
+  --glow:0 0 40px rgba(124,92,252,0.25);
+  --glow2:0 0 80px rgba(124,92,252,0.15);
+  --radius:14px;--radius2:20px;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#07071a}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* ═══════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════ */
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-text2{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section{padding:100px 0}
+.section-alt{background:var(--bg2)}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(124,92,252,0.1);border:1px solid rgba(124,92,252,0.25);color:var(--purple2);font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;padding:6px 16px;border-radius:30px;margin-bottom:20px}
+.tag::before{content:'';width:6px;height:6px;background:var(--purple);border-radius:50%;display:inline-block;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.section-title{font-family:'Outfit',sans-serif;font-size:clamp(30px,3.5vw,48px);font-weight:800;line-height:1.15;color:#fff;margin-bottom:16px}
+.section-sub{color:var(--muted);font-size:16px;line-height:1.8;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .25s;border:none;text-decoration:none}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 24px rgba(124,92,252,0.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,92,252,0.5)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--purple);color:var(--purple2);background:rgba(124,92,252,0.06)}
+.learn{display:inline-flex;align-items:center;gap:6px;color:var(--purple2);font-size:13.5px;font-weight:600;transition:gap .2s}
+.learn:hover{gap:10px}
+.learn svg{transition:transform .2s}
+.learn:hover svg{transform:translateX(3px)}
+
+/* ═══════════════════════════════════════════
+   NOISE OVERLAY
+═══════════════════════════════════════════ */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s}
+#nav.scrolled{background:rgba(4,4,14,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);box-shadow:0 4px 40px rgba(0,0,0,0.4)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-box{width:42px;height:42px;background:var(--grad);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;color:#fff;letter-spacing:-.5px;box-shadow:0 4px 16px rgba(124,92,252,0.4);flex-shrink:0}
+.logo-info{display:flex;flex-direction:column}
+.logo-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:16px;color:#fff;line-height:1.1}
+.logo-tagline{font-size:10px;color:var(--purple2);font-weight:500;letter-spacing:.3px}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{padding:8px 14px;color:var(--muted);font-size:13.5px;font-weight:500;border-radius:8px;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,0.06)}
+.nav-cta{margin-left:12px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#home{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:72px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg-grad{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 65% 40%,rgba(80,50,220,0.2) 0%,transparent 65%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(34,211,238,0.07) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 10%,rgba(59,130,246,0.1) 0%,transparent 60%)}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(124,92,252,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,92,252,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 70%)}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1;padding:80px 0}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(124,92,252,0.08);border:1px solid rgba(124,92,252,0.2);border-radius:30px;padding:7px 18px;margin-bottom:28px}
+.hero-eyebrow-dot{width:8px;height:8px;background:var(--grad);border-radius:50%;animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.7}}
+.hero-eyebrow span{font-size:12px;font-weight:700;color:var(--purple2);letter-spacing:1.5px;text-transform:uppercase}
+.hero-h1{font-family:'Outfit',sans-serif;font-size:clamp(38px,4.5vw,62px);font-weight:800;line-height:1.1;color:#fff;margin-bottom:24px;letter-spacing:-1px}
+.hero-p{color:var(--muted);font-size:17px;line-height:1.8;max-width:480px;margin-bottom:40px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.hero-trust{display:flex;align-items:center;gap:16px}
+.hero-trust-text{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.hero-avatars{display:flex}
+.hero-avatar{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.hero-avatar:first-child{margin-left:0}
+.hero-rating{display:flex;align-items:center;gap:6px;margin-left:12px}
+.stars{color:#f59e0b;font-size:13px;letter-spacing:1px}
+.hero-rating span{font-size:13px;font-weight:600;color:#fff}
+
+/* ── 3D Hero Graphic ── */
+.hero-graphic{position:relative;display:flex;align-items:center;justify-content:center;height:520px}
+.hero-graphic-wrap{position:relative;width:420px;height:420px}
+/* Outer ring */
+.ring{position:absolute;border-radius:50%;border:1px solid;animation:spin linear infinite}
+.ring1{inset:0;border-color:rgba(124,92,252,0.2);animation-duration:20s}
+.ring2{inset:30px;border-color:rgba(59,130,246,0.15);animation-duration:15s;animation-direction:reverse}
+.ring3{inset:60px;border-color:rgba(34,211,238,0.1);animation-duration:25s}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+/* Ring dots */
+.ring::before{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;background:var(--purple);border-radius:50%;transform:translateX(-50%);box-shadow:0 0 10px var(--purple)}
+/* Center gem */
+.gem{position:absolute;inset:90px;display:flex;align-items:center;justify-content:center}
+.gem-inner{width:240px;height:240px;position:relative}
+.gem-body{width:100%;height:100%;background:linear-gradient(135deg,rgba(124,92,252,0.9) 0%,rgba(80,40,220,0.95) 40%,rgba(59,130,246,0.9) 100%);border-radius:30% 70% 70% 30% / 30% 30% 70% 70%;animation:morph 8s ease-in-out infinite;box-shadow:0 0 60px rgba(124,92,252,0.5),0 0 120px rgba(124,92,252,0.2),inset 0 0 60px rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.gem-body::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2) 0%,transparent 50%,rgba(0,0,0,0.1) 100%);border-radius:inherit}
+.gem-body::after{content:'';position:absolute;top:15%;left:20%;width:30%;height:20%;background:rgba(255,255,255,0.3);border-radius:50%;filter:blur(8px);transform:rotate(-20deg)}
+@keyframes morph{0%,100%{border-radius:30% 70% 70% 30% / 30% 30% 70% 70%}25%{border-radius:58% 42% 75% 25% / 76% 46% 54% 24%}50%{border-radius:50% 50% 33% 67% / 55% 27% 73% 45%}75%{border-radius:33% 67% 58% 42% / 63% 68% 32% 37%}}
+.gem-ck{font-family:'Outfit',sans-serif;font-weight:800;font-size:72px;color:rgba(255,255,255,0.9);letter-spacing:-4px;z-index:1;text-shadow:0 4px 20px rgba(0,0,0,0.3)}
+/* Floating cards */
+.float-card{position:absolute;background:rgba(15,15,38,0.85);backdrop-filter:blur(20px);border:1px solid rgba(124,92,252,0.25);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;animation:float ease-in-out infinite}
+.float-card1{top:10%;right:-30px;animation-duration:4s;animation-delay:0s}
+.float-card2{bottom:20%;left:-40px;animation-duration:5s;animation-delay:1.5s}
+.float-card3{top:50%;right:-50px;animation-duration:4.5s;animation-delay:.8s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fc-icon{width:36px;height:36px;border-radius:8px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.fc-label{font-size:11px;color:var(--muted);font-weight:500}
+.fc-value{font-size:14px;font-weight:700;color:#fff}
+/* Particles */
+.particle{position:absolute;border-radius:50%;animation:particle-float ease-in-out infinite}
+@keyframes particle-float{0%,100%{transform:translateY(0) scale(1);opacity:.6}50%{transform:translateY(-20px) scale(1.2);opacity:1}}
+
+/* ═══════════════════════════════════════════
+   PARTNERS STRIP
+═══════════════════════════════════════════ */
+.partners-strip{background:var(--bg2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);padding:32px 0}
+.partners-label{text-align:center;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.partners-logos{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.partner-logo{display:flex;align-items:center;gap:8px;opacity:.5;transition:opacity .25s;filter:grayscale(1)}
+.partner-logo:hover{opacity:1;filter:grayscale(0)}
+.partner-logo svg{height:28px;width:auto}
+.partner-logo span{font-weight:700;font-size:15px;letter-spacing:.3px}
+
+/* ═══════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════ */
+.stats-section{padding:80px 0;background:var(--bg)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border2);border-radius:var(--radius2);overflow:hidden;border:1px solid var(--border2)}
+.stat-item{background:var(--card);padding:40px 32px;text-align:center;position:relative;overflow:hidden;transition:background .3s}
+.stat-item:hover{background:var(--card2)}
+.stat-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.stat-item:hover::before{transform:scaleX(1)}
+.stat-num{font-family:'Outfit',sans-serif;font-size:52px;font-weight:800;line-height:1;margin-bottom:8px}
+.stat-label{color:var(--muted);font-size:14px;font-weight:500}
+.stat-sub{font-size:11px;color:var(--faint);margin-top:4px;font-weight:500;letter-spacing:.5px}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+.services-header{text-align:center;margin-bottom:64px}
+.services-header .section-sub{margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);padding:32px;position:relative;overflow:hidden;transition:all .3s;cursor:pointer;group:true}
+.service-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,92,252,0.06),transparent 60%);opacity:0;transition:opacity .3s}
+.service-card:hover{border-color:var(--border);transform:translateY(-6px);box-shadow:0 20px 60px rgba(124,92,252,0.12)}
+.service-card:hover::after{opacity:1}
+.service-card-glow{position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at center,rgba(124,92,252,0.06) 0%,transparent 50%);opacity:0;transition:opacity .4s}
+.service-card:hover .service-card-glow{opacity:1}
+.svc-icon{width:52px;height:52px;border-radius:12px;background:rgba(124,92,252,0.1);border:1px solid rgba(124,92,252,0.2);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;transition:all .3s;position:relative;z-index:1}
+.service-card:hover .svc-icon{background:rgba(124,92,252,0.2);box-shadow:0 0 20px rgba(124,92,252,0.2)}
+.service-card h3{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:10px;position:relative;z-index:1}
+.service-card p{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:20px;position:relative;z-index:1}
+.service-card .learn{position:relative;z-index:1}
+.svc-featured{background:linear-gradient(135deg,rgba(124,92,252,0.12),rgba(59,130,246,0.08));border-color:rgba(124,92,252,0.3)}
+
+/* ═══════════════════════════════════════════
+   SOLUTIONS / JOURNEY
+═══════════════════════════════════════════ */
+.solutions-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:80px}
+.solutions-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sol-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:24px;transition:all .3s}
+.sol-card:hover{border-color:var(--border);box-shadow:0 8px 32px rgba(124,92,252,0.08);transform:translateY(-3px)}
+.sol-emoji{font-size:28px;margin-bottom:12px;display:block}
+.sol-card h3{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.sol-card p{color:var(--muted);font-size:13px;line-height:1.65}
+.journey-block{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);padding:48px;position:relative;overflow:hidden}
+.journey-block::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(124,92,252,0.08),transparent);pointer-events:none}
+.journey-block h2{font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:#fff;text-align:center;margin-bottom:48px}
+.journey-steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.journey-steps::before{content:'';position:absolute;top:27px;left:calc(10% + 4px);right:calc(10% + 4px);height:1px;background:linear-gradient(90deg,var(--purple),var(--blue),var(--cyan));opacity:.3}
+.j-step{text-align:center;padding:0 8px}
+.j-circle{width:56px;height:56px;border-radius:50%;background:var(--grad);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 20px rgba(124,92,252,0.35);position:relative;z-index:1}
+.j-name{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:6px}
+.j-desc{color:var(--muted);font-size:12px;line-height:1.6}
+
+/* ═══════════════════════════════════════════
+   INDUSTRIES
+═══════════════════════════════════════════ */
+.industries-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ind-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:28px;display:flex;align-items:flex-start;gap:16px;transition:all .3s}
+.ind-card:hover{border-color:var(--border);transform:translateX(4px);box-shadow:-4px 0 20px rgba(124,92,252,0.08)}
+.ind-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ind-card h3{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.ind-card p{color:var(--muted);font-size:13px;line-height:1.65}
+
+/* ═══════════════════════════════════════════
+   CASE STUDIES
+═══════════════════════════════════════════ */
+.cs-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-bottom:24px}
+.cs-featured{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);overflow:hidden;transition:border-color .3s}
+.cs-featured:hover{border-color:var(--border)}
+.cs-image{height:280px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cs-image-bg1{background:linear-gradient(135deg,#0d0820 0%,#1a0d40 50%,#0d1830 100%)}
+.cs-image-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.cs-person{font-size:100px;opacity:.15;position:relative;z-index:0}
+.cs-overlay-grad{position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,92,252,0.3),rgba(59,130,246,0.2));mix-blend-mode:overlay}
+.cs-badge-row{position:absolute;bottom:16px;left:16px;display:flex;gap:8px}
+.cs-badge{background:rgba(124,92,252,0.15);backdrop-filter:blur(10px);border:1px solid rgba(124,92,252,0.3);color:var(--purple2);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px}
+.cs-body{padding:32px}
+.cs-cat{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple2);margin-bottom:10px}
+.cs-body h3{font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:12px;line-height:1.3}
+.cs-body p{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:16px}
+.cs-metric{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:8px 14px;margin-bottom:20px}
+.cs-metric-val{font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:#22c55e}
+.cs-metric-label{font-size:13px;color:var(--muted)}
+.cs-side{display:flex;flex-direction:column;gap:16px}
+.cs-mini{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:24px;transition:all .3s;flex:1}
+.cs-mini:hover{border-color:var(--border);transform:translateX(4px)}
+.cs-mini-cat{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple2);margin-bottom:8px}
+.cs-mini h4{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.4}
+.cs-mini p{color:var(--muted);font-size:13px;line-height:1.65}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════ */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px}
+.testi-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);padding:32px;position:relative;overflow:hidden;transition:all .3s}
+.testi-card:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:0 16px 48px rgba(124,92,252,0.08)}
+.testi-card::before{content:'\201C';position:absolute;top:-10px;right:20px;font-size:120px;color:rgba(124,92,252,0.06);font-family:'Outfit',sans-serif;font-weight:800;line-height:1;pointer-events:none}
+.testi-stars{display:flex;gap:3px;margin-bottom:16px}
+.testi-star{color:#f59e0b;font-size:15px}
+.testi-text{color:var(--text);font-size:15px;line-height:1.8;font-style:italic;margin-bottom:24px;position:relative;z-index:1}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;color:#fff;flex-shrink:0}
+.testi-name{font-weight:700;font-size:14px;color:#fff}
+.testi-role{font-size:12px;color:var(--muted);margin-top:2px}
+.clients-bar{padding-top:40px;border-top:1px solid var(--border2);display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap}
+.client-pill{font-size:15px;font-weight:800;color:var(--muted);letter-spacing:.5px;opacity:.6;transition:opacity .25s;cursor:default}
+.client-pill:hover{opacity:1;color:#fff}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-visual{position:relative}
+.about-image-wrap{background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--border2);border-radius:var(--radius2);height:400px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:20px}
+.about-bg-glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(124,92,252,0.12),transparent);pointer-events:none}
+.about-city{font-size:120px;opacity:.1;position:relative;z-index:1}
+.about-badges{position:absolute;bottom:0;left:0;right:0;display:flex;gap:8px;padding:20px;flex-wrap:wrap}
+.about-badge{background:rgba(15,15,38,0.9);backdrop-filter:blur(10px);border:1px solid var(--border2);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--purple2)}
+.about-numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-num-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:20px;text-align:center}
+.about-num{font-family:'Outfit',sans-serif;font-size:32px;font-weight:800;line-height:1;margin-bottom:4px}
+.about-num-label{color:var(--muted);font-size:12px;font-weight:500}
+.about-content .section-sub{margin-bottom:32px}
+.mission-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:32px}
+.mission-card{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:20px;text-align:center;transition:all .3s}
+.mission-card:hover{border-color:var(--border)}
+.mission-card-icon{font-size:24px;margin-bottom:10px}
+.mission-card h4{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:6px}
+.mission-card p{color:var(--muted);font-size:12px;line-height:1.6}
+
+/* ═══════════════════════════════════════════
+   INSIGHTS
+═══════════════════════════════════════════ */
+.insights-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px}
+.insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.insight-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);overflow:hidden;transition:all .3s;cursor:pointer}
+.insight-card:hover{border-color:var(--border);transform:translateY(-6px);box-shadow:0 20px 60px rgba(124,92,252,0.1)}
+.insight-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden}
+.it1{background:linear-gradient(135deg,#0a0820,#1a0d40,#0d1530)}
+.it2{background:linear-gradient(135deg,#080d20,#0d1a40,#051220)}
+.it3{background:linear-gradient(135deg,#0a0510,#200d30,#101840)}
+.insight-thumb::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,92,252,0.15),rgba(59,130,246,0.1));mix-blend-mode:overlay}
+.insight-thumb-icon{position:relative;z-index:1;font-size:52px;opacity:.7}
+.insight-meta{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 0}
+.insight-date{font-size:11px;color:var(--muted);font-weight:500}
+.insight-cat{background:rgba(124,92,252,0.1);border:1px solid rgba(124,92,252,0.2);color:var(--purple2);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.5px}
+.insight-body{padding:12px 24px 28px}
+.insight-body h3{font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.4}
+.insight-body p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:16px}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
+.contact-left h2{font-family:'Outfit',sans-serif;font-size:42px;font-weight:800;color:#fff;margin-bottom:16px;line-height:1.15}
+.contact-left p{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:40px}
+.contact-details{display:flex;flex-direction:column;gap:20px;margin-bottom:40px}
+.contact-detail{display:flex;align-items:flex-start;gap:16px}
+.cd-icon{width:44px;height:44px;border-radius:12px;background:rgba(124,92,252,0.1);border:1px solid rgba(124,92,252,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cd-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--purple2);margin-bottom:4px}
+.cd-value{color:var(--text);font-size:14px;line-height:1.6}
+.contact-form-wrap{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);padding:40px;position:relative;overflow:hidden}
+.contact-form-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:10px;padding:13px 16px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none;transition:all .25s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--faint)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--purple);background:rgba(124,92,252,0.04);box-shadow:0 0 0 3px rgba(124,92,252,0.1)}
+.form-group textarea{height:120px;resize:vertical}
+.form-group select{appearance:none;cursor:pointer}
+.form-group select option{background:var(--bg3)}
+.btn-send{width:100%;background:var(--grad);color:#fff;border:none;padding:15px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.3px;box-shadow:0 4px 24px rgba(124,92,252,0.3)}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,92,252,0.5)}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:var(--bg2);border-top:1px solid var(--border2);padding:72px 0 0}
+.footer-top{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr 1fr;gap:48px;padding-bottom:56px;border-bottom:1px solid var(--border2)}
+.footer-brand p{color:var(--muted);font-size:14px;line-height:1.8;margin:16px 0 24px;max-width:260px}
+.footer-social{display:flex;gap:10px}
+.social-icon{width:38px;height:38px;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all .25s;color:var(--muted)}
+.social-icon:hover{background:rgba(124,92,252,0.12);border-color:var(--border);color:var(--purple2)}
+.footer-col h4{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:20px;letter-spacing:.3px}
+.footer-col a{display:block;color:var(--muted);font-size:13.5px;margin-bottom:11px;transition:color .2s}
+.footer-col a:hover{color:var(--purple2)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:24px 0;color:var(--muted);font-size:13px}
+.footer-bottom-links{display:flex;gap:24px}
+.footer-bottom-links a{color:var(--muted);transition:color .2s}
+.footer-bottom-links a:hover{color:var(--purple2)}
+
+/* ═══════════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════════ */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+.stagger .fade-up:nth-child(1){transition-delay:.1s}
+.stagger .fade-up:nth-child(2){transition-delay:.2s}
+.stagger .fade-up:nth-child(3){transition-delay:.3s}
+.stagger .fade-up:nth-child(4){transition-delay:.4s}
+.stagger .fade-up:nth-child(5){transition-delay:.5s}
+.stagger .fade-up:nth-child(6){transition-delay:.6s}
+
+/* ═══════════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════════ */
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;inset:72px 0 0;background:rgba(4,4,14,0.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:999}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:18px;padding:12px 24px;width:200px;text-align:center}
+  .nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-inner{grid-template-columns:1fr;gap:40px;padding:40px 0}
+  .hero-graphic{height:300px}
+  .hero-graphic-wrap{width:280px;height:280px}
+  .gem-ck{font-size:48px}
+  .float-card2{display:none}
+  .float-card3{display:none}
+  .partners-logos{gap:24px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .solutions-layout{grid-template-columns:1fr;gap:32px}
+  .industries-grid{grid-template-columns:1fr}
+  .cs-layout{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .insights-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .journey-steps{grid-template-columns:1fr 1fr;gap:24px}
+  .journey-steps::before{display:none}
+  .mission-cards{grid-template-columns:1fr}
+  .clients-bar{gap:24px}
+  .container{padding:0 20px}
+  .section{padding:64px 0}
+  .insights-header{flex-direction:column;align-items:flex-start;gap:12px}
+  .hero-h1{font-size:36px}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .solutions-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-box">CK</div>
+        <div class="logo-info">
+          <span class="logo-name">CoreKonnect</span>
+          <span class="logo-tagline">AI. Cloud. SAP. Delivered.</span>
+        </div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#industries">Industries</a>
+        <a href="#case-studies">Case Studies</a>
+        <a href="#about">About Us</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact" class="btn btn-primary nav-cta">Contact Us</a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="home">
+  <div class="hero-bg">
+    <div class="hero-bg-grad"></div>
+    <div class="hero-grid-lines"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left fade-left">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-dot"></div>
+          <span>Global AI &amp; Technology Consulting</span>
+        </div>
+        <h1 class="hero-h1">Transform Enterprise<br>Operations with<br><span class="grad-text">Next-Generation AI</span></h1>
+        <p class="hero-p">We help enterprises unlock the power of Generative AI, intelligent automation, and cloud innovation to drive efficiency, accelerate growth, and deliver measurable business impact.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            Book a Consultation
+          </a>
+          <a href="#services" class="btn btn-ghost">Explore Services →</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-avatars">
+            <div class="hero-avatar">JK</div>
+            <div class="hero-avatar" style="background:linear-gradient(135deg,#3b82f6,#22d3ee)">SM</div>
+            <div class="hero-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">AR</div>
+            <div class="hero-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">PL</div>
+          </div>
+          <div class="hero-rating">
+            <span class="stars">★★★★★</span>
+            <span>4.9 / 5.0</span>
+          </div>
+          <div class="hero-trust-text">50+ Enterprise Clients</div>
+        </div>
+      </div>
+      <div class="hero-graphic fade-right">
+        <div class="hero-graphic-wrap">
+          <!-- Rings -->
+          <div class="ring ring1"></div>
+          <div class="ring ring2"></div>
+          <div class="ring ring3"></div>
+          <!-- Gem -->
+          <div class="gem">
+            <div class="gem-inner">
+              <div class="gem-body">
+                <span class="gem-ck">CK</span>
+              </div>
+            </div>
+          </div>
+          <!-- Float cards -->
+          <div class="float-card float-card1">
+            <div class="fc-icon">🤖</div>
+            <div>
+              <div class="fc-label">AI Projects</div>
+              <div class="fc-value">150+ Delivered</div>
+            </div>
+          </div>
+          <div class="float-card float-card2">
+            <div class="fc-icon">📈</div>
+            <div>
+              <div class="fc-label">Client Satisfaction</div>
+              <div class="fc-value">98% Score</div>
+            </div>
+          </div>
+          <div class="float-card float-card3">
+            <div class="fc-icon">🌍</div>
+            <div>
+              <div class="fc-label">Industries</div>
+              <div class="fc-value">20+ Sectors</div>
+            </div>
+          </div>
+          <!-- Particles -->
+          <div class="particle" style="width:6px;height:6px;background:#7c5cfc;top:15%;left:10%;animation-duration:3s;animation-delay:0s"></div>
+          <div class="particle" style="width:4px;height:4px;background:#3b82f6;top:75%;right:15%;animation-duration:4s;animation-delay:.5s"></div>
+          <div class="particle" style="width:5px;height:5px;background:#22d3ee;top:40%;left:5%;animation-duration:3.5s;animation-delay:1s"></div>
+          <div class="particle" style="width:3px;height:3px;background:#9b7fff;bottom:20%;left:20%;animation-duration:2.8s;animation-delay:1.5s"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARTNERS ══ -->
+<div class="partners-strip">
+  <div class="container">
+    <div class="partners-label">Trusted Technology Partnerships</div>
+    <div class="partners-logos">
+      <!-- SAP -->
+      <div class="partner-logo">
+        <svg viewBox="0 0 60 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="60" height="28" rx="4" fill="#0070F2"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="white">SAP</text>
+        </svg>
+      </div>
+      <!-- Microsoft -->
+      <div class="partner-logo">
+        <svg viewBox="0 0 120 26" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="1" width="11" height="11" fill="#F25022"/>
+          <rect x="13" y="1" width="11" height="11" fill="#7FBA00"/>
+          <rect x="0" y="14" width="11" height="11" fill="#00A4EF"/>
+          <rect x="13" y="14" width="11" height="11" fill="#FFB900"/>
+          <text x="28" y="18" font-family="Arial" font-size="13" font-weight="600" fill="#ffffff">Microsoft</text>
+        </svg>
+      </div>
+      <!-- AWS -->
+      <div class="partner-logo">
+        <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg">
+          <text x="2" y="22" font-family="Arial" font-size="22" font-weight="900" fill="#FF9900">aws</text>
+          <path d="M56 20 Q68 14 72 20" stroke="#FF9900" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <polygon points="70,17 74,20 70,23" fill="#FF9900"/>
+        </svg>
+      </div>
+      <!-- Google Cloud -->
+      <div class="partner-logo">
+        <svg viewBox="0 0 130 26" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8" cy="13" r="7" fill="#4285F4"/>
+          <circle cx="22" cy="13" r="7" fill="#EA4335"/>
+          <circle cx="36" cy="13" r="7" fill="#FBBC05"/>
+          <circle cx="50" cy="13" r="7" fill="#34A853"/>
+          <text x="62" y="18" font-family="Arial" font-size="13" font-weight="600" fill="#ffffff">Google Cloud</text>
+        </svg>
+      </div>
+      <!-- NVIDIA -->
+      <div class="partner-logo">
+        <svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="28" rx="4" fill="#76B900"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="12" fill="white">NVIDIA</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STATS ══ -->
+<div class="stats-section">
+  <div class="container">
+    <div class="stats-grid stagger">
+      <div class="stat-item fade-up">
+        <div class="stat-num grad-text" data-count="50">0</div>
+        <div class="stat-label">Enterprise Clients</div>
+        <div class="stat-sub">Across 20+ industries</div>
+      </div>
+      <div class="stat-item fade-up">
+        <div class="stat-num grad-text" data-count="150">0</div>
+        <div class="stat-label">AI Projects Delivered</div>
+        <div class="stat-sub">On time &amp; on budget</div>
+      </div>
+      <div class="stat-item fade-up">
+        <div class="stat-num" style="background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text" data-count="98" data-suffix="%">0</div>
+        <div class="stat-label">Client Satisfaction</div>
+        <div class="stat-sub">NPS score 4.9/5.0</div>
+      </div>
+      <div class="stat-item fade-up">
+        <div class="stat-num grad-text" data-count="20">0</div>
+        <div class="stat-label">Industries Served</div>
+        <div class="stat-sub">Global footprint</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<section id="services" class="section section-alt">
+  <div class="container">
+    <div class="services-header fade-up">
+      <div class="tag">Our Services</div>
+      <h2 class="section-title">Comprehensive AI &amp; Technology Services</h2>
+      <p class="section-sub">End-to-end solutions that help enterprises innovate, automate, and grow with confidence.</p>
+    </div>
+    <div class="services-grid stagger">
+      <div class="service-card svc-featured fade-up">
+        <div class="service-card-glow"></div>
+        <div class="svc-icon">⚡</div>
+        <h3>Generative AI Solutions</h3>
+        <p>Build LLM-powered applications, intelligent copilots, and foundation model integrations tailored to your exact business requirements.</p>
+        <a href="#contact" class="learn">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-card-glow"></div>
+        <div class="svc-icon">🤖</div>
+        <h3>AI Agent Development</h3>
+        <p>Design and deploy autonomous AI agents that handle complex workflows, make intelligent decisions, and drive measurable outcomes.</p>
+        <a href="#contact" class="learn">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-card-glow"></div>
+        <div class="svc-icon">💼</div>
+        <h3>SAP AI &amp; Data Solutions</h3>
+        <p>Enhance your SAP landscape with AI analytics, intelligent automation, and data-driven insights that maximise your SAP investment.</p>
+        <a href="#contact" class="learn">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-card-glow"></div>
+        <div class="svc-icon">☁️</div>
+        <h3>Cloud AI Engineering</h3>
+        <p>Build scalable cloud-native AI platforms on AWS, Azure, or Google Cloud with enterprise-grade security and MLOps pipelines.</p>
+        <a href="#contact" class="learn">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-card-glow"></div>
+        <div class="svc-icon">📊</div>
+        <h3>Data &amp; Analytics</h3>
+        <p>Transform raw data into actionable insights with modern data engineering, warehousing, and advanced analytics capabilities.</p>
+        <a href="#contact" class="learn">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-card-glow"></div>
+        <div class="svc-icon">🔄</div>
+        <h3>Intelligent Automation</h3>
+        <p>Combine RPA and AI to automate complex business processes end-to-end, reduce operational costs, and free your teams for high-value work.</p>
+        <a href="#contact" class="learn">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-card-glow"></div>
+        <div class="svc-icon">🔬</div>
+        <h3>MLOps &amp; Model Management</h3>
+        <p>Operationalise ML models at scale with robust monitoring, governance, version control, and continuous delivery frameworks.</p>
+        <a href="#contact" class="learn">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-card-glow"></div>
+        <div class="svc-icon">🎯</div>
+        <h3>AI Strategy &amp; Consulting</h3>
+        <p>Define your AI roadmap, identify high-value use cases, build internal AI capability, and ensure responsible, ethical AI adoption.</p>
+        <a href="#contact" class="learn">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card svc-featured fade-up">
+        <div class="service-card-glow"></div>
+        <div class="svc-icon">✨</div>
+        <h3>Custom AI Development</h3>
+        <p>Bespoke AI product development from ideation to production — tailored exactly to your unique domain, data, and competitive needs.</p>
+        <a href="#contact" class="learn">Learn more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOLUTIONS ══ -->
+<section id="solutions" class="section">
+  <div class="container">
+    <div class="solutions-layout">
+      <div class="fade-left">
+        <div class="tag">Solutions</div>
+        <h2 class="section-title">AI Built for<br>Real Business Impact</h2>
+        <p class="section-sub" style="margin-bottom:32px">From strategy to production, we deliver solutions that solve complex enterprise challenges and create measurable, lasting value.</p>
+        <a href="#contact" class="btn btn-primary">Start Your AI Journey</a>
+      </div>
+      <div class="solutions-cards stagger fade-right">
+        <div class="sol-card fade-up">
+          <span class="sol-emoji">🤖</span>
+          <h3>Generative AI</h3>
+          <p>LLMs, copilots, and foundation model integrations built for your business.</p>
+        </div>
+        <div class="sol-card fade-up">
+          <span class="sol-emoji">🦾</span>
+          <h3>AI Agents</h3>
+          <p>Autonomous decision-making agents that handle complex workflows.</p>
+        </div>
+        <div class="sol-card fade-up">
+          <span class="sol-emoji">⚙️</span>
+          <h3>SAP + AI</h3>
+          <p>Embed intelligence into your SAP landscape and drive smarter operations.</p>
+        </div>
+        <div class="sol-card fade-up">
+          <span class="sol-emoji">☁️</span>
+          <h3>Cloud & Data</h3>
+          <p>Scalable cloud-native AI architectures and data pipelines built for speed.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Journey -->
+    <div class="journey-block fade-up">
+      <h2>End-to-End AI Transformation Journey</h2>
+      <div class="journey-steps">
+        <div class="j-step">
+          <div class="j-circle">🔍</div>
+          <div class="j-name">Discover</div>
+          <div class="j-desc">Understand your business, data, and AI opportunities.</div>
+        </div>
+        <div class="j-step">
+          <div class="j-circle">✏️</div>
+          <div class="j-name">Design</div>
+          <div class="j-desc">Craft AI strategies and solution architectures.</div>
+        </div>
+        <div class="j-step">
+          <div class="j-circle">🔧</div>
+          <div class="j-name">Build</div>
+          <div class="j-desc">Develop and integrate AI solutions securely at scale.</div>
+        </div>
+        <div class="j-step">
+          <div class="j-circle">🚀</div>
+          <div class="j-name">Deploy</div>
+          <div class="j-desc">Launch with robust MLOps and continuous monitoring.</div>
+        </div>
+        <div class="j-step">
+          <div class="j-circle">📈</div>
+          <div class="j-name">Optimise</div>
+          <div class="j-desc">Continuously improve models and drive business outcomes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INDUSTRIES ══ -->
+<section id="industries" class="section section-alt">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;margin-bottom:56px">
+      <div class="tag">Industries</div>
+      <h2 class="section-title">AI Expertise Across Every Sector</h2>
+      <p class="section-sub" style="margin:0 auto">Deep domain knowledge combined with cutting-edge AI capability across the industries that matter most.</p>
+    </div>
+    <div class="industries-grid stagger">
+      <div class="ind-card fade-up">
+        <div class="ind-icon" style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.2)">🏦</div>
+        <div>
+          <h3>Banking &amp; Financial Services</h3>
+          <p>Risk analytics, fraud detection, AI-powered customer service, and regulatory compliance automation.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up">
+        <div class="ind-icon" style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2)">🏥</div>
+        <div>
+          <h3>Healthcare &amp; Life Sciences</h3>
+          <p>Clinical AI, patient journey optimisation, drug discovery acceleration, and intelligent diagnostics.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up">
+        <div class="ind-icon" style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2)">🏭</div>
+        <div>
+          <h3>Manufacturing</h3>
+          <p>Predictive maintenance, quality control AI, supply chain intelligence, and factory automation.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up">
+        <div class="ind-icon" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2)">🛍️</div>
+        <div>
+          <h3>Retail &amp; eCommerce</h3>
+          <p>Personalisation engines, demand forecasting, AI customer support, and inventory optimisation.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up">
+        <div class="ind-icon" style="background:rgba(124,92,252,0.12);border:1px solid rgba(124,92,252,0.2)">🚚</div>
+        <div>
+          <h3>Logistics &amp; Supply Chain</h3>
+          <p>Route optimisation, warehouse AI, last-mile intelligence, and end-to-end supply chain visibility.</p>
+        </div>
+      </div>
+      <div class="ind-card fade-up">
+        <div class="ind-icon" style="background:rgba(22,211,238,0.08);border:1px solid rgba(22,211,238,0.2)">⚡</div>
+        <div>
+          <h3>Energy &amp; Utilities</h3>
+          <p>Smart grid analytics, energy demand forecasting, asset optimisation, and sustainability reporting AI.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASE STUDIES ══ -->
+<section id="case-studies" class="section">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px" class="fade-up">
+      <div>
+        <div class="tag">Case Studies</div>
+        <h2 class="section-title">Proven Results for<br>Enterprise Leaders</h2>
+      </div>
+      <a href="#contact" class="learn" style="font-size:15px">View all case studies <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="cs-layout fade-up">
+      <div class="cs-featured">
+        <div class="cs-image cs-image-bg1">
+          <div class="cs-image-scene">
+            <!-- SVG scene: support agent + AI -->
+            <svg width="340" height="260" viewBox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="170" cy="130" r="100" fill="url(#csg1)" opacity="0.15"/>
+              <circle cx="170" cy="130" r="70" fill="url(#csg2)" opacity="0.1"/>
+              <!-- desk -->
+              <rect x="80" y="180" width="180" height="8" rx="4" fill="rgba(124,92,252,0.3)"/>
+              <!-- monitor -->
+              <rect x="130" y="110" width="80" height="60" rx="8" fill="rgba(30,20,80,0.8)" stroke="rgba(124,92,252,0.5)" stroke-width="1.5"/>
+              <rect x="138" y="118" width="64" height="44" rx="4" fill="rgba(124,92,252,0.15)"/>
+              <!-- screen lines -->
+              <rect x="144" y="126" width="40" height="3" rx="1.5" fill="rgba(124,92,252,0.5)"/>
+              <rect x="144" y="133" width="30" height="3" rx="1.5" fill="rgba(59,130,246,0.5)"/>
+              <rect x="144" y="140" width="35" height="3" rx="1.5" fill="rgba(34,211,238,0.4)"/>
+              <rect x="144" y="147" width="25" height="3" rx="1.5" fill="rgba(124,92,252,0.4)"/>
+              <!-- stand -->
+              <rect x="165" y="170" width="10" height="10" rx="2" fill="rgba(124,92,252,0.3)"/>
+              <!-- person head -->
+              <circle cx="170" cy="88" r="18" fill="rgba(60,40,120,0.7)" stroke="rgba(124,92,252,0.4)" stroke-width="1"/>
+              <!-- headset arc -->
+              <path d="M155 85 Q155 68 170 68 Q185 68 185 85" stroke="rgba(124,92,252,0.8)" stroke-width="2.5" fill="none"/>
+              <circle cx="155" cy="87" r="5" fill="rgba(124,92,252,0.6)"/>
+              <circle cx="185" cy="87" r="5" fill="rgba(124,92,252,0.6)"/>
+              <!-- AI badge floating -->
+              <rect x="215" y="90" width="80" height="34" rx="8" fill="rgba(15,10,40,0.9)" stroke="rgba(124,92,252,0.4)" stroke-width="1"/>
+              <text x="255" y="101" text-anchor="middle" font-family="Arial" font-size="8" fill="rgba(155,127,255,0.9)" font-weight="700">AI AGENT</text>
+              <text x="255" y="115" text-anchor="middle" font-family="Arial" font-size="10" fill="white" font-weight="800">85% Resolved</text>
+              <!-- connecting line -->
+              <line x1="215" y1="107" x2="188" y2="95" stroke="rgba(124,92,252,0.3)" stroke-width="1" stroke-dasharray="4,3"/>
+              <defs>
+                <radialGradient id="csg1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7c5cfc"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+                <radialGradient id="csg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="cs-overlay-grad"></div>
+          <div class="cs-badge-row">
+            <span class="cs-badge">AI Agents</span>
+            <span class="cs-badge">NLP</span>
+            <span class="cs-badge">Automation</span>
+          </div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-cat">Global Retail — Customer Experience</div>
+          <h3>AI-Powered Customer Support Transformation</h3>
+          <p>Implemented an AI-driven support assistant that resolved 85% of customer queries automatically, reducing response times by 70% and saving £2.4M annually in operational costs.</p>
+          <div class="cs-metric">
+            <span class="cs-metric-val">85%</span>
+            <span class="cs-metric-label">Queries resolved automatically — 70% faster response</span>
+          </div>
+          <a href="#contact" class="btn btn-primary" style="font-size:14px">Read the full story →</a>
+        </div>
+      </div>
+      <div class="cs-side">
+        <div class="cs-mini">
+          <div class="cs-mini-cat">Tier 1 Bank — Risk &amp; Compliance</div>
+          <h4>AI-Driven Fraud Detection at Scale</h4>
+          <p>Deployed real-time ML fraud detection reducing false positives by 60% and saving £8M annually across card and digital transactions.</p>
+          <a href="#contact" class="learn" style="margin-top:12px;display:inline-flex">Read more <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="cs-mini">
+          <div class="cs-mini-cat">Global Manufacturer — Operations</div>
+          <h4>Predictive Maintenance Reducing Downtime 40%</h4>
+          <p>Built IoT + AI platform monitoring 2,000+ assets in real-time, cutting unplanned downtime by 40% and maintenance costs by 28%.</p>
+          <a href="#contact" class="learn" style="margin-top:12px;display:inline-flex">Read more <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="cs-mini">
+          <div class="cs-mini-cat">Healthcare Provider — Digital</div>
+          <h4>Intelligent Document Processing — 90% Faster</h4>
+          <p>AI document processing system handling 50,000+ clinical documents daily with 99.2% accuracy, replacing 3 weeks of manual effort.</p>
+          <a href="#contact" class="learn" style="margin-top:12px;display:inline-flex">Read more <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials" class="section section-alt">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;margin-bottom:56px">
+      <div class="tag">Testimonials</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-sub" style="margin:0 auto">Trusted by technology leaders at the world's most innovative enterprises.</p>
+    </div>
+    <div class="testi-grid stagger">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"CoreKonnect's AI solution completely transformed our customer experience. We delivered measurable ROI within six months and the team's deep technical expertise made all the difference."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JK</div>
+          <div>
+            <div class="testi-name">James K.</div>
+            <div class="testi-role">CTO, Global Retail Company</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Their team combines rare deep technical expertise with genuine business understanding. CoreKonnect didn't just build technology — they became a true strategic partner. Highly recommended."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#3b82f6,#22d3ee)">SM</div>
+          <div>
+            <div class="testi-name">Sarah M.</div>
+            <div class="testi-role">Head of Innovation, Tier 1 Bank</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Professional, agile, and relentlessly outcome-driven. CoreKonnect delivered our AI roadmap on time and under budget, and the business impact has been extraordinary. A trusted technology partner."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">AR</div>
+          <div>
+            <div class="testi-name">Aisha R.</div>
+            <div class="testi-role">IT Director, Manufacturing Leader</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="clients-bar fade-up">
+      <span class="client-pill">Infosys</span>
+      <span class="client-pill">Capgemini</span>
+      <span class="client-pill">TATA Consulting</span>
+      <span class="client-pill">Wipro</span>
+      <span class="client-pill">HCL Technologies</span>
+      <span class="client-pill">Deloitte</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-left">
+        <div class="about-image-wrap">
+          <div class="about-bg-glow"></div>
+          <!-- City / office SVG scene -->
+          <svg width="320" height="260" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1;opacity:.6">
+            <!-- buildings -->
+            <rect x="20" y="80" width="40" height="160" rx="4" fill="rgba(124,92,252,0.15)" stroke="rgba(124,92,252,0.25)" stroke-width="1"/>
+            <rect x="70" y="50" width="50" height="190" rx="4" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.25)" stroke-width="1"/>
+            <rect x="130" y="20" width="60" height="220" rx="4" fill="rgba(124,92,252,0.18)" stroke="rgba(124,92,252,0.3)" stroke-width="1.5"/>
+            <rect x="200" y="60" width="45" height="180" rx="4" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.2)" stroke-width="1"/>
+            <rect x="255" y="90" width="40" height="150" rx="4" fill="rgba(34,211,238,0.08)" stroke="rgba(34,211,238,0.2)" stroke-width="1"/>
+            <!-- windows -->
+            <rect x="30" y="95" width="8" height="6" rx="1" fill="rgba(124,92,252,0.5)"/>
+            <rect x="42" y="95" width="8" height="6" rx="1" fill="rgba(124,92,252,0.3)"/>
+            <rect x="30" y="110" width="8" height="6" rx="1" fill="rgba(124,92,252,0.4)"/>
+            <rect x="82" y="65" width="10" height="7" rx="1" fill="rgba(59,130,246,0.5)"/>
+            <rect x="96" y="65" width="10" height="7" rx="1" fill="rgba(59,130,246,0.3)"/>
+            <rect x="82" y="80" width="10" height="7" rx="1" fill="rgba(59,130,246,0.6)"/>
+            <rect x="96" y="80" width="10" height="7" rx="1" fill="rgba(59,130,246,0.4)"/>
+            <rect x="142" y="35" width="12" height="8" rx="1" fill="rgba(124,92,252,0.6)"/>
+            <rect x="158" y="35" width="12" height="8" rx="1" fill="rgba(124,92,252,0.4)"/>
+            <rect x="174" y="35" width="12" height="8" rx="1" fill="rgba(124,92,252,0.5)"/>
+            <rect x="142" y="52" width="12" height="8" rx="1" fill="rgba(59,130,246,0.5)"/>
+            <rect x="158" y="52" width="12" height="8" rx="1" fill="rgba(59,130,246,0.6)"/>
+            <!-- glow overlay -->
+            <ellipse cx="160" cy="240" rx="140" ry="20" fill="rgba(124,92,252,0.15)"/>
+          </svg>
+          <div class="about-badges">
+            <span class="about-badge">🏆 Industry Leader</span>
+            <span class="about-badge">🌍 Global Reach</span>
+            <span class="about-badge">🔒 ISO 27001</span>
+          </div>
+        </div>
+        <div class="about-numbers">
+          <div class="about-num-card"><div class="about-num grad-text">50+</div><div class="about-num-label">Enterprise Clients</div></div>
+          <div class="about-num-card"><div class="about-num grad-text2">150+</div><div class="about-num-label">AI Projects</div></div>
+          <div class="about-num-card"><div class="about-num" style="background:var(--grad3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">20+</div><div class="about-num-label">Industries</div></div>
+          <div class="about-num-card"><div class="about-num grad-text">98%</div><div class="about-num-label">Satisfaction</div></div>
+        </div>
+      </div>
+      <div class="about-content fade-right">
+        <div class="tag">About CoreKonnect</div>
+        <h2 class="section-title">A Global AI &amp; Technology Consulting Firm</h2>
+        <p class="section-sub">We are a global AI and technology consulting firm helping enterprises innovate, automate, and grow with confidence. CoreKonnect combines deep domain expertise with enterprise AI, cloud, and data technologies.</p>
+        <p style="color:var(--muted);font-size:15px;line-height:1.8;margin-top:16px;margin-bottom:8px">Our mission is to deliver practical, scalable, and responsible AI solutions that create lasting business value — from initial strategy through to production and continuous optimisation.</p>
+        <div class="mission-cards">
+          <div class="mission-card">
+            <div class="mission-card-icon">🎯</div>
+            <h4>Our Mission</h4>
+            <p>Deliver intelligent solutions that drive enterprise growth and positive impact.</p>
+          </div>
+          <div class="mission-card">
+            <div class="mission-card-icon">🔭</div>
+            <h4>Our Vision</h4>
+            <p>Be the most trusted partner for AI-powered enterprise transformation globally.</p>
+          </div>
+          <div class="mission-card">
+            <div class="mission-card-icon">💎</div>
+            <h4>Our Values</h4>
+            <p>Innovation, integrity, collaboration, and customer-first excellence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INSIGHTS ══ -->
+<section id="insights" class="section section-alt">
+  <div class="container">
+    <div class="insights-header fade-up">
+      <div>
+        <div class="tag">Insights &amp; Blog</div>
+        <h2 class="section-title">Perspectives on AI &amp; Technology</h2>
+      </div>
+      <a href="#contact" class="learn" style="font-size:15px">View all insights <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="insights-grid stagger">
+      <div class="insight-card fade-up">
+        <div class="insight-thumb it1">
+          <svg class="insight-thumb-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="30" fill="rgba(124,92,252,0.2)" stroke="rgba(124,92,252,0.4)" stroke-width="1.5"/>
+            <circle cx="40" cy="40" r="16" fill="rgba(124,92,252,0.3)" stroke="rgba(124,92,252,0.6)" stroke-width="1.5"/>
+            <circle cx="40" cy="40" r="6" fill="rgba(155,127,255,0.8)"/>
+            <line x1="40" y1="10" x2="40" y2="24" stroke="rgba(124,92,252,0.5)" stroke-width="2"/>
+            <line x1="40" y1="56" x2="40" y2="70" stroke="rgba(124,92,252,0.5)" stroke-width="2"/>
+            <line x1="10" y1="40" x2="24" y2="40" stroke="rgba(124,92,252,0.5)" stroke-width="2"/>
+            <line x1="56" y1="40" x2="70" y2="40" stroke="rgba(124,92,252,0.5)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="insight-meta">
+          <span class="insight-date">May 20, 2024</span>
+          <span class="insight-cat">AI AGENTS</span>
+        </div>
+        <div class="insight-body">
+          <h3>The Rise of AI Agents in Enterprise Operations</h3>
+          <p>How autonomous AI agents are reshaping business workflows, decision-making, and operational efficiency across industries.</p>
+          <a href="#contact" class="learn">Read more <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="insight-card fade-up">
+        <div class="insight-thumb it2">
+          <svg class="insight-thumb-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <rect x="15" y="20" width="50" height="40" rx="6" fill="rgba(59,130,246,0.2)" stroke="rgba(59,130,246,0.4)" stroke-width="1.5"/>
+            <rect x="22" y="28" width="16" height="12" rx="3" fill="rgba(59,130,246,0.4)"/>
+            <rect x="44" y="28" width="16" height="12" rx="3" fill="rgba(34,211,238,0.4)"/>
+            <rect x="22" y="45" width="38" height="4" rx="2" fill="rgba(59,130,246,0.3)"/>
+            <line x1="40" y1="60" x2="40" y2="68" stroke="rgba(59,130,246,0.4)" stroke-width="2"/>
+            <rect x="28" y="68" width="24" height="4" rx="2" fill="rgba(59,130,246,0.3)"/>
+          </svg>
+        </div>
+        <div class="insight-meta">
+          <span class="insight-date">May 15, 2024</span>
+          <span class="insight-cat">CLOUD AI</span>
+        </div>
+        <div class="insight-body">
+          <h3>Building Scalable AI on Cloud: Architectural Best Practices</h3>
+          <p>Key patterns and principles for building secure, production-grade AI platforms on AWS, Azure, and Google Cloud.</p>
+          <a href="#contact" class="learn">Read more <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="insight-card fade-up">
+        <div class="insight-thumb it3">
+          <svg class="insight-thumb-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <rect x="12" y="15" width="20" height="50" rx="4" fill="rgba(124,92,252,0.2)" stroke="rgba(124,92,252,0.35)" stroke-width="1.5"/>
+            <rect x="37" y="25" width="20" height="40" rx="4" fill="rgba(139,92,246,0.2)" stroke="rgba(139,92,246,0.35)" stroke-width="1.5"/>
+            <rect x="62" y="32" width="20" height="33" rx="4" fill="rgba(59,130,246,0.2)" stroke="rgba(59,130,246,0.35)" stroke-width="1.5"/>
+            <line x1="8" y1="65" x2="86" y2="65" stroke="rgba(124,92,252,0.3)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="insight-meta">
+          <span class="insight-date">May 10, 2024</span>
+          <span class="insight-cat">SAP AI</span>
+        </div>
+        <div class="insight-body">
+          <h3>AI in SAP: Real-World Use Cases Driving Business Value</h3>
+          <p>How leading organisations are embedding AI into SAP to transform finance, supply chain, HR, and customer operations.</p>
+          <a href="#contact" class="learn">Read more <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left fade-left">
+        <div class="tag">Get In Touch</div>
+        <h2 class="contact-left">Let's Build Something<br><span class="grad-text">Extraordinary Together</span></h2>
+        <p style="color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:40px;margin-top:16px">Tell us about your AI challenge. Our experts will respond within 24 hours with tailored insights and a clear path forward.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="cd-icon">📍</div>
+            <div>
+              <div class="cd-label">Office Address</div>
+              <div class="cd-value">37th Floor, 1 Canada Square<br>Canary Wharf, London E14 5AA<br>United Kingdom</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="cd-icon">✉️</div>
+            <div>
+              <div class="cd-label">Email</div>
+              <div class="cd-value">info@corekonnect.co.uk</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="cd-icon">📞</div>
+            <div>
+              <div class="cd-label">Phone</div>
+              <div class="cd-value">+44 333 339 5221</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="cd-icon">🌐</div>
+            <div>
+              <div class="cd-label">Website</div>
+              <div class="cd-value">corekonnect.co.uk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-right">
+        <div class="contact-form-wrap">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Work Email</label>
+              <input type="email" placeholder="you@company.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Company</label>
+              <input type="text" placeholder="Your organisation">
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="+44 000 000 0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Service Interest</label>
+            <select>
+              <option value="">Select a service area...</option>
+              <option>Generative AI Solutions</option>
+              <option>AI Agent Development</option>
+              <option>SAP AI &amp; Data Solutions</option>
+              <option>Cloud AI Engineering</option>
+              <option>Data &amp; Analytics</option>
+              <option>Intelligent Automation</option>
+              <option>MLOps &amp; Model Management</option>
+              <option>AI Strategy &amp; Consulting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Message</label>
+            <textarea placeholder="Tell us about your project, challenge, or goals..."></textarea>
+          </div>
+          <button class="btn-send" id="sendBtn" onclick="submitForm()">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Send Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <div class="logo-box">CK</div>
+          <div class="logo-info">
+            <span class="logo-name">CoreKonnect</span>
+            <span class="logo-tagline">AI. Cloud. SAP. Delivered.</span>
+          </div>
+        </a>
+        <p>We help enterprises unlock the power of AI, cloud, and data to drive innovation, automate operations, and deliver measurable business excellence.</p>
+        <div class="footer-social">
+          <div class="social-icon" title="LinkedIn">in</div>
+          <div class="social-icon" title="Twitter/X">𝕏</div>
+          <div class="social-icon" title="YouTube">▶</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Generative AI</a>
+        <a href="#services">AI Agents</a>
+        <a href="#services">SAP AI Solutions</a>
+        <a href="#services">Cloud Engineering</a>
+        <a href="#services">Data &amp; Analytics</a>
+        <a href="#services">Intelligent Automation</a>
+        <a href="#services">AI Strategy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <a href="#solutions">AI Customer Support</a>
+        <a href="#solutions">Document Processing</a>
+        <a href="#solutions">Knowledge Assistants</a>
+        <a href="#solutions">Process Automation</a>
+        <a href="#solutions">Enterprise Search</a>
+        <a href="#solutions">Predictive Analytics</a>
+      </div>
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <a href="#industries">Banking &amp; Finance</a>
+        <a href="#industries">Healthcare</a>
+        <a href="#industries">Manufacturing</a>
+        <a href="#industries">Retail &amp; eCommerce</a>
+        <a href="#industries">Logistics</a>
+        <a href="#industries">Energy &amp; Utilities</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#case-studies">Case Studies</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact">Careers</a>
+        <a href="#contact">Contact Us</a>
+        <h4 style="margin-top:20px">Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 CoreKonnect Ltd. All rights reserved. Registered in England &amp; Wales.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── NAV ── */
+function toggleNav(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('nav');
+  nav.classList.toggle('scrolled',window.scrollY>40);
+  // Active nav
+  const sections=document.querySelectorAll('section[id],div[id]');
+  let cur='';
+  sections.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-120)cur=s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+/* Close nav on link click (mobile) */
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+});
+
+/* ── SCROLL ANIMATIONS ── */
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Counter animation
+      const num=e.target.querySelector('[data-count]')||e.target;
+      if(num.hasAttribute&&num.hasAttribute('data-count')&&!num.dataset.counted){
+        num.dataset.counted='1';
+        animateCount(num);
+      }
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el=>observer.observe(el));
+
+/* ── COUNT ANIMATION ── */
+function animateCount(el){
+  const target=parseInt(el.dataset.count);
+  const suffix=el.dataset.suffix||'+';
+  const dur=1800;
+  const start=performance.now();
+  function step(now){
+    const p=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(ease*target)+suffix;
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=target+suffix;
+  }
+  requestAnimationFrame(step);
+}
+// Trigger counts for stat items
+const statObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-count]').forEach(num=>{
+        if(!num.dataset.counted){num.dataset.counted='1';animateCount(num);}
+      });
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.stats-grid').forEach(el=>statObserver.observe(el));
+
+/* ── HERO MOUSE PARALLAX ── */
+document.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*20;
+  const y=(e.clientY/window.innerHeight-.5)*20;
+  const gem=document.querySelector('.gem-body');
+  if(gem)gem.style.transform=`translate(${x*.3}px,${y*.3}px)`;
+  const wrap=document.querySelector('.hero-graphic-wrap');
+  if(wrap)wrap.style.transform=`perspective(1000px) rotateY(${x*.4}deg) rotateX(${-y*.3}deg)`;
+});
+
+/* ── SERVICE CARD MOUSE GLOW ── */
+document.querySelectorAll('.service-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    const x=e.clientX-rect.left;
+    const y=e.clientY-rect.top;
+    const glow=card.querySelector('.service-card-glow');
+    if(glow){glow.style.background=`radial-gradient(circle at ${x}px ${y}px,rgba(124,92,252,0.1) 0%,transparent 60%)`;}
+  });
+});
+
+/* ── CONTACT FORM ── */
+function submitForm(){
+  const btn=document.getElementById('sendBtn');
+  btn.innerHTML='<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Message Sent!';
+  btn.style.background='linear-gradient(135deg,#10b981,#059669)';
+  btn.style.boxShadow='0 4px 24px rgba(16,185,129,0.3)';
+  setTimeout(()=>{
+    btn.innerHTML='<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Send Message';
+    btn.style.background='';
+    btn.style.boxShadow='';
+  },4000);
+}
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+/* ── PAGE LOAD ANIMATION ── */
+window.addEventListener('load',()=>{
+  document.querySelector('.hero-left')?.classList.add('visible');
+  document.querySelector('.hero-right')?.classList.add('visible');
+});
+</script>
+</body>
+</html>
